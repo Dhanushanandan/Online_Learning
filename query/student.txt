@@ -1,0 +1,46 @@
+Student
+
+query {
+  allStudents {
+    nodes {
+      id
+      name
+      email
+    }
+  }
+}
+
+
+mutation {
+  createStudent(input:{
+    student: { name: "Student", email: "david@test.com" }
+  }) {
+    student { id name email }
+  }
+}
+
+
+mutation {
+  updateStudentById(input:{
+    id: 1,
+    studentPatch: { name: "David S Updated" }
+  }) {
+    student { id name email }
+  }
+}
+
+
+mutation {
+  deleteStudentById(input:{ id: 1 }) {
+    student { id name }
+  }
+}
+
+
+query {
+  studentById(id: 1) {
+    id
+    name
+    email
+  }
+}

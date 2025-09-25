@@ -1,0 +1,55 @@
+Enrollment
+
+
+query {
+  allEnrollments {
+    nodes {
+      id
+      enrolledAt
+      studentByStudentId { id name }
+      courseByCourseId { id title }
+    }
+  }
+}
+
+
+mutation {
+  createEnrollment(input:{
+    enrollment: { studentId: 1, courseId: 8 }
+  }) {
+    enrollment { id enrolledAt studentByStudentId { id name } courseByCourseId { id title } }
+  }
+}
+
+
+mutation {
+  updateEnrollmentById(input:{
+    id: 1,
+    enrollmentPatch: { courseId: 9 }
+  }) {
+    enrollment { id studentByStudentId { id name } courseByCourseId { id title } }
+  }
+}
+
+
+mutation {
+  deleteEnrollmentById(input:{ id: 1 }) {
+    enrollment { id }
+  }
+}
+
+
+query {
+  enrollmentById(id: 2) {
+    id
+    enrolledAt
+    studentByStudentId {
+      id
+      name
+    }
+    courseByCourseId {
+      id
+      title
+    }
+  }
+}

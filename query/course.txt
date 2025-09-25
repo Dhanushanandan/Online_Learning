@@ -1,0 +1,58 @@
+Course
+
+query {
+  allCourses {
+    nodes {
+      id
+      title
+      description
+      instructorByInstructorId {
+        id
+        name
+      }
+    }
+  }
+}
+
+
+mutation {
+  createCourse(input:{
+    course: { 
+      title: "Web Dev 101", 
+      description: "HTML, CSS, JS basics", 
+      instructorId: 3
+    }
+  }) {
+    course { id title description instructorByInstructorId { id name } }
+  }
+}
+
+
+mutation {
+  updateCourseById(input:{
+    id: 8,                  # replace with your course id
+    coursePatch: { title: "Updated Web Dev 101" }
+  }) {
+    course { id title description }
+  }
+}
+
+
+mutation {
+  deleteCourseById(input:{ id: 8 }) {
+    course { id title }
+  }
+}
+
+
+use this method query {
+  courseById(id: 4) {
+    id
+    title
+    description
+    instructorByInstructorId {
+      id
+      name
+    }
+  }
+}

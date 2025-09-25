@@ -1,0 +1,49 @@
+Instructor
+
+
+
+
+query {
+  allInstructors {
+    nodes {
+      id
+      name
+      email
+    }
+  }
+}
+
+
+mutation {
+  createInstructor(input:{
+    instructor: { name: "Charlie Teacher", email: "charlie@test.com" }
+  }) {
+    instructor { id name email }
+  }
+}
+
+
+mutation {
+  updateInstructorById(input:{
+    id: 4,
+    instructorPatch: { name: "Bob Teacher Updated" }
+  }) {
+    instructor { id name email }
+  }
+}
+
+
+mutation {
+  deleteInstructorById(input:{ id: 4 }) {
+    instructor { id name }
+  }
+}
+
+
+query {
+  instructorById(id: 3) {
+    id
+    name
+    email
+  }
+}
