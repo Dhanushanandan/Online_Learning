@@ -1,4 +1,3 @@
-// server/index.js
 require('dotenv').config();
 const express = require('express');
 const { postgraphile, createPostGraphileSchema } = require('postgraphile');
@@ -20,7 +19,6 @@ async function start() {
   app.use(cors());
   app.use(morgan('dev'));
 
-  // mount PostGraphile middleware at /postgraphile (GraphiQL + API)
   app.use(
     '/postgraphile',
     postgraphile(pgPool, 'public', {
@@ -30,7 +28,6 @@ async function start() {
     })
   );
 
-  // build schema once and reuse in Apollo
   const schema = await createPostGraphileSchema(pgPool, 'public', {});
 
   // Apollo server: attach pgClient per-request and manage a transaction
